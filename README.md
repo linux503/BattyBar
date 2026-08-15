@@ -8,10 +8,16 @@ This repository **does not include source code**. It hosts the product site, scr
 
 ## Download
 
-- Latest: **v1.0.0** → [Releases](https://github.com/linux503/BattyBar/releases/latest)
-- Installer: `BattyBar-1.0.0-macos.dmg`
+- Latest: **v1.0.1** → [Releases](https://github.com/linux503/BattyBar/releases/latest)
+- Installer: `BattyBar-1.0.1-macos.dmg`
 - Website: [https://linux503.github.io/BattyBar/](https://linux503.github.io/BattyBar/)
 - Version feed: [`version.json`](./version.json)
+
+## What’s new in 1.0.1
+
+- Dedicated menu bar mark (battery + B)
+- Liquid glass popover with adjustable opacity
+- Redesigned settings
 
 ## Features
 
