@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "build": 1,
+  "minMacOS": "14.0",
+  "publishedAt": "2026-08-15",
+  "notes": "首发：智能充电限制、电量提醒、健康监测、耗电与睡眠洞察。菜单栏原生应用。",
+  "notes_en": "First release: smart charge limit, battery alerts, health monitoring, drain and sleep insights. Native menu bar app.",
+  "downloadURL": "https://github.com/linux503/BattyBar/releases/latest/download/BattyBar-1.0.0-macos.dmg",
+  "website": "https://linux503.github.io/BattyBar/",
+  "homepage": "https://github.com/linux503/BattyBar"
+}

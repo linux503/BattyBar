@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BattyBar — Take control of your MacBook battery</title>
+  <meta name="description" content="Smart charging limits, better battery alerts, health monitoring and battery insights — right from your Mac menu bar." />
+  <link rel="canonical" href="https://linux503.github.io/BattyBar/" />
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="BattyBar — Take control of your MacBook battery" />
+  <meta property="og:description" content="Smart charging limits, alerts, and battery health — in the macOS menu bar." />
+  <meta property="og:image" content="https://linux503.github.io/BattyBar/assets/logo-512.png" />
+  <meta name="theme-color" content="#f5f5f7" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-glow" aria-hidden="true"></div>
+
+  <header class="nav glass">
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <img src="assets/logo-512.png" alt="" width="28" height="28" />
+        <span>BattyBar</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#preview" data-i="nav.preview">Preview</a>
+        <a href="#limit" data-i="nav.limit">Charge Limit</a>
+        <a href="#health" data-i="nav.health">Health</a>
+        <a href="#pricing" data-i="nav.pricing">Pricing</a>
+        <a href="#faq" data-i="nav.faq">FAQ</a>
+        <button type="button" class="ghost-btn" id="langBtn">中文</button>
+        <button type="button" class="ghost-btn" id="themeBtn" aria-label="Theme">☾</button>
+        <a class="btn" href="#download" data-i="nav.download">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">BattyBar for Mac</p>
+        <h1 data-i="hero.title">Take control of your MacBook battery.</h1>
+        <p class="lede" data-i="hero.sub">Smart charging limits, better battery alerts, health monitoring and battery insights — right from your menu bar.</p>
+        <div class="cta-row">
+          <a class="btn btn-lg" href="assets/BattyBar-1.0.0-macos.dmg" data-i="hero.download">Download for Mac</a>
+          <a class="btn btn-ghost btn-lg" href="#preview" data-i="hero.more">Learn More</a>
+        </div>
+        <p class="meta">macOS 14+ · Universal · Free</p>
+      </div>
+      <div class="hero-stage">
+        <div class="mac-frame glass">
+          <div class="mac-bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="mac-title">Finder</span>
+            <button type="button" class="menu-pill" id="menuPill">
+              <span class="bolt">⚡</span> <b id="pillPct">78%</b>
+            </button>
+          </div>
+          <div class="mac-desk">
+            <div class="popover glass" data-popover>
+              <div class="pop-top">
+                <span>BattyBar</span>
+                <span class="dots-mini">•••</span>
+              </div>
+              <div class="pop-hero">
+                <div class="pop-bolt">⚡</div>
+                <div class="pop-pct">78%</div>
+                <div class="pop-status" data-i="ui.charging">Charging</div>
+                <div class="pop-eta">32 min until 80%</div>
+              </div>
+              <div class="pop-track">
+                <span class="pop-fill"></span>
+                <span class="pop-knob"></span>
+              </div>
+              <div class="pop-limit-label">80%</div>
+              <div class="pop-metrics">
+                <div><b>96%</b><small data-i="ui.health">Health</small></div>
+                <div><b>34°C</b><small data-i="ui.temp">Temp</small></div>
+                <div><b>128</b><small data-i="ui.cycles">Cycles</small></div>
+              </div>
+              <div class="pop-card">
+                <div class="pop-card-h">
+                  <span data-i="ui.limit">Charge Limit</span>
+                  <em>ON</em>
+                </div>
+                <input type="range" min="50" max="100" step="5" value="80" class="limit-range" />
+                <div class="pop-card-pct">80%</div>
+              </div>
+              <button type="button" class="pop-once once-btn" data-i="ui.once">Charge to 100% Once</button>
+              <div class="pop-insight" data-i="ui.healthy">Battery looks healthy.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="preview" class="band">
+      <header class="section-h">
+        <p class="kicker" data-i="preview.k">Menu bar</p>
+        <h2 data-i="preview.t">Always there. Never in the way.</h2>
+        <p data-i="preview.s">Click the percentage in the menu bar. That’s the whole app.</p>
+      </header>
+      <div class="preview-play glass">
+        <div class="fake-menu">
+          <span>􀣺</span>
+          <span>File</span>
+          <span>Edit</span>
+          <span class="grow"></span>
+          <button type="button" class="menu-pill on" id="previewPill"><span>⚡</span> 78%</button>
+        </div>
+        <div class="preview-stage">
+          <div class="popover glass preview-pop" data-popover>
+            <div class="pop-top">
+              <span>BattyBar</span>
+              <span class="dots-mini">•••</span>
+            </div>
+            <div class="pop-hero">
+              <div class="pop-bolt">⚡</div>
+              <div class="pop-pct">78%</div>
+              <div class="pop-status" data-i="ui.charging">Charging</div>
+              <div class="pop-eta">32 min until 80%</div>
+            </div>
+            <div class="pop-track">
+              <span class="pop-fill"></span>
+              <span class="pop-knob"></span>
+            </div>
+            <div class="pop-limit-label">80%</div>
+            <div class="pop-metrics">
+              <div><b>96%</b><small data-i="ui.health">Health</small></div>
+              <div><b>34°C</b><small data-i="ui.temp">Temp</small></div>
+              <div><b>128</b><small data-i="ui.cycles">Cycles</small></div>
+            </div>
+            <div class="pop-card">
+              <div class="pop-card-h">
+                <span data-i="ui.limit">Charge Limit</span>
+                <em>ON</em>
+              </div>
+              <input type="range" min="50" max="100" step="5" value="80" class="limit-range" />
+              <div class="pop-card-pct">80%</div>
+            </div>
+            <button type="button" class="pop-once once-btn" data-i="ui.once">Charge to 100% Once</button>
+            <div class="pop-insight" data-i="ui.healthy">Battery looks healthy.</div>
+          </div>
+        </div>
+        <p class="hint" data-i="preview.hint">Drag the charge limit. Toggle Charge to 100% Once.</p>
+      </div>
+    </section>
+
+    <section id="limit" class="split">
+      <div class="copy">
+        <p class="kicker">01</p>
+        <h2 data-i="limit.t">Smart Charge Limit</h2>
+        <p data-i="limit.s">Hold at 80% when the MacBook stays plugged in. Charge to 100% once when you need the extra range.</p>
+      </div>
+      <div class="visual glass feature-visual">
+        <div class="big-num">80%</div>
+        <div class="bar"><i style="width:80%"></i></div>
+        <p data-i="limit.v">Charge Limit on · 50–100%</p>
+      </div>
+    </section>
+
+    <section id="alerts" class="split reverse">
+      <div class="copy">
+        <p class="kicker">02</p>
+        <h2 data-i="alerts.t">Never miss a battery alert</h2>
+        <p data-i="alerts.s">Strong custom alerts at 5%, 10% and 20% — so low battery never sneaks up.</p>
+      </div>
+      <div class="visual glass feature-visual alerts">
+        <span>20%</span><span class="strong">10%</span><span class="strong">5%</span>
+      </div>
+    </section>
+
+    <section id="health" class="split">
+      <div class="copy">
+        <p class="kicker">03</p>
+        <h2 data-i="health.t">Battery health, at a glance</h2>
+        <p data-i="health.s">Health, temperature and cycle count sit together under the percentage. No extra windows.</p>
+      </div>
+      <div class="visual glass metrics-row">
+        <div><b>96%</b><small data-i="ui.health">Health</small></div>
+        <div><b>34°C</b><small data-i="ui.temp">Temp</small></div>
+        <div><b>128</b><small data-i="ui.cycles">Cycles</small></div>
+      </div>
+    </section>
+
+    <section id="drain" class="split reverse">
+      <div class="copy">
+        <p class="kicker">04</p>
+        <h2 data-i="drain.t">Catch battery drainers</h2>
+        <p data-i="drain.s">See which apps pull hard on battery while you’re unplugged.</p>
+      </div>
+      <div class="visual glass drain-list">
+        <div><span>Safari</span><i style="width:72%"></i></div>
+        <div><span>Xcode</span><i style="width:48%"></i></div>
+        <div><span>Chrome</span><i style="width:31%"></i></div>
+      </div>
+    </section>
+
+    <section id="sleep" class="split">
+      <div class="copy">
+        <p class="kicker">05</p>
+        <h2 data-i="sleep.t">Sleep drain insights</h2>
+        <p data-i="sleep.s">Close the lid. BattyBar records what happened overnight — and flags unusual drop.</p>
+      </div>
+      <div class="visual glass feature-visual">
+        <div class="big-num warn">−12%</div>
+        <p data-i="sleep.v">7 hours asleep · unusual drain</p>
+      </div>
+    </section>
+
+    <section id="energy" class="split reverse">
+      <div class="copy">
+        <p class="kicker">06</p>
+        <h2 data-i="energy.t">Energy usage monitoring</h2>
+        <p data-i="energy.s">Remaining time, live charge rate, and a quiet trend of how the battery actually behaves.</p>
+      </div>
+      <div class="visual glass feature-visual">
+        <svg viewBox="0 0 280 88" class="spark" aria-hidden="true">
+          <path d="M4 60 C 40 58, 70 22, 110 28 S 180 70, 220 40 S 260 18, 276 24" fill="none" stroke="currentColor" stroke-width="2.4" />
+        </svg>
+        <p data-i="energy.v">32 min until 80%</p>
+      </div>
+    </section>
+
+    <section id="modes" class="band">
+      <header class="section-h">
+        <p class="kicker" data-i="modes.k">Appearance</p>
+        <h2 data-i="modes.t">Light & dark, like the rest of macOS</h2>
+      </header>
+      <div class="modes">
+        <figure class="glass">
+          <figcaption data-i="modes.light">Light</figcaption>
+          <div class="mini-pop light">
+            <b>78%</b>
+            <span>Charging</span>
+          </div>
+        </figure>
+        <figure class="glass dark-card">
+          <figcaption data-i="modes.dark">Dark</figcaption>
+          <div class="mini-pop dark">
+            <b>78%</b>
+            <span>Charging</span>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="pricing" class="band">
+      <header class="section-h">
+        <p class="kicker" data-i="price.k">Pricing</p>
+        <h2 data-i="price.t">One app. On your Mac. Free.</h2>
+      </header>
+      <div class="price glass">
+        <p class="price-name">BattyBar</p>
+        <p class="price-amt" data-i="price.amt">Free</p>
+        <ul>
+          <li data-i="price.1">Smart Charge Limit</li>
+          <li data-i="price.2">5 / 10 / 20% alerts</li>
+          <li data-i="price.3">Health, temp, cycles</li>
+          <li data-i="price.4">Drain & sleep insights</li>
+        </ul>
+        <a class="btn" href="assets/BattyBar-1.0.0-macos.dmg" data-i="hero.download">Download for Mac</a>
+      </div>
+    </section>
+
+    <section id="faq" class="band">
+      <header class="section-h">
+        <p class="kicker">FAQ</p>
+        <h2 data-i="faq.t">A few things, quickly.</h2>
+      </header>
+      <div class="faq">
+        <details class="glass" open>
+          <summary data-i="faq.q1">Does it work on Apple Silicon?</summary>
+          <p data-i="faq.a1">Yes. Universal for Apple Silicon and Intel. macOS 14 or later.</p>
+        </details>
+        <details class="glass">
+          <summary data-i="faq.q2">Does charge limit need a password?</summary>
+          <p data-i="faq.a2">Once. BattyBar asks for administrator access so it can write the charging limit. Health, alerts and remaining time work without it.</p>
+        </details>
+        <details class="glass">
+          <summary data-i="faq.q3">Does it stay in the Dock?</summary>
+          <p data-i="faq.a3">No. It’s a menu bar app. Open it from the percentage. Quit from the ••• menu.</p>
+        </details>
+        <details class="glass">
+          <summary data-i="faq.q4">Does battery data leave this Mac?</summary>
+          <p data-i="faq.a4">No. History, sleep drain and health stay on your computer.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="download" class="cta-band">
+      <h2 data-i="cta.t">Your battery. Under control.</h2>
+      <p data-i="cta.s">A lightweight native macOS utility. Nothing extra in the way.</p>
+      <a class="btn btn-lg" href="assets/BattyBar-1.0.0-macos.dmg" data-i="hero.download">Download for Mac</a>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>BattyBar</span>
+    <span>© 2026</span>
+    <a href="https://github.com/linux503/BattyBar">GitHub</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
