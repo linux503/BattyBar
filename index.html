@@ -9,9 +9,11 @@
   <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://linux503.github.io/BattyBar/" />
   <meta property="og:title" content="BattyBar — Take control of your MacBook battery" />
   <meta property="og:description" content="Smart charging limits, alerts, and battery health — in the macOS menu bar." />
   <meta property="og:image" content="https://linux503.github.io/BattyBar/assets/logo-512.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#f5f5f7" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -47,25 +49,26 @@
           <a class="btn btn-lg" href="assets/BattyBar-1.0.0-macos.dmg" data-i="hero.download">Download for Mac</a>
           <a class="btn btn-ghost btn-lg" href="#preview" data-i="hero.more">Learn More</a>
         </div>
-        <p class="meta">macOS 14+ · Universal · Free</p>
+        <p class="meta">macOS 14+ · Universal · Liquid Glass · Free</p>
       </div>
       <div class="hero-stage">
         <div class="mac-frame glass">
           <div class="mac-bar">
             <span class="dots"><i></i><i></i><i></i></span>
             <span class="mac-title">Finder</span>
-            <button type="button" class="menu-pill" id="menuPill">
-              <span class="bolt">⚡</span> <b id="pillPct">78%</b>
+            <button type="button" class="menu-pill on" id="menuPill">
+              <span class="batt charging" data-pct="78"><span class="batt-fill"></span><span class="batt-cap"></span><span class="batt-bolt"></span></span>
+              <b>78%</b>
             </button>
           </div>
-          <div class="mac-desk">
-            <div class="popover glass" data-popover>
+          <div class="mac-desk wallpaper">
+            <div class="popover" data-popover>
               <div class="pop-top">
                 <span>BattyBar</span>
                 <span class="dots-mini">•••</span>
               </div>
               <div class="pop-hero">
-                <div class="pop-bolt">⚡</div>
+                <span class="batt lg charging" data-pct="78"><span class="batt-fill"></span><span class="batt-cap"></span><span class="batt-bolt"></span></span>
                 <div class="pop-pct">78%</div>
                 <div class="pop-status" data-i="ui.charging">Charging</div>
                 <div class="pop-eta">32 min until 80%</div>
@@ -76,9 +79,9 @@
               </div>
               <div class="pop-limit-label">80%</div>
               <div class="pop-metrics">
-                <div><b>96%</b><small data-i="ui.health">Health</small></div>
-                <div><b>34°C</b><small data-i="ui.temp">Temp</small></div>
-                <div><b>128</b><small data-i="ui.cycles">Cycles</small></div>
+                <div class="pop-metric"><b>96%</b><small data-i="ui.health">Health</small></div>
+                <div class="pop-metric"><b>34°C</b><small data-i="ui.temp">Temp</small></div>
+                <div class="pop-metric"><b>128</b><small data-i="ui.cycles">Cycles</small></div>
               </div>
               <div class="pop-card">
                 <div class="pop-card-h">
@@ -89,6 +92,11 @@
                 <div class="pop-card-pct">80%</div>
               </div>
               <button type="button" class="pop-once once-btn" data-i="ui.once">Charge to 100% Once</button>
+              <div class="pop-opacity">
+                <span class="op-icon" aria-hidden="true"></span>
+                <input type="range" min="45" max="100" step="1" value="78" class="opacity-range" />
+                <span class="opacity-label">78%</span>
+              </div>
               <div class="pop-insight" data-i="ui.healthy">Battery looks healthy.</div>
             </div>
           </div>
@@ -104,20 +112,24 @@
       </header>
       <div class="preview-play glass">
         <div class="fake-menu">
-          <span>􀣺</span>
+          <span class="apple-mark"></span>
+          <span>Finder</span>
           <span>File</span>
           <span>Edit</span>
           <span class="grow"></span>
-          <button type="button" class="menu-pill on" id="previewPill"><span>⚡</span> 78%</button>
+          <button type="button" class="menu-pill on" id="previewPill">
+            <span class="batt charging" data-pct="78"><span class="batt-fill"></span><span class="batt-cap"></span><span class="batt-bolt"></span></span>
+            78%
+          </button>
         </div>
-        <div class="preview-stage">
-          <div class="popover glass preview-pop" data-popover>
+        <div class="preview-stage wallpaper">
+          <div class="popover" data-popover>
             <div class="pop-top">
               <span>BattyBar</span>
               <span class="dots-mini">•••</span>
             </div>
             <div class="pop-hero">
-              <div class="pop-bolt">⚡</div>
+              <span class="batt lg charging" data-pct="78"><span class="batt-fill"></span><span class="batt-cap"></span><span class="batt-bolt"></span></span>
               <div class="pop-pct">78%</div>
               <div class="pop-status" data-i="ui.charging">Charging</div>
               <div class="pop-eta">32 min until 80%</div>
@@ -128,9 +140,9 @@
             </div>
             <div class="pop-limit-label">80%</div>
             <div class="pop-metrics">
-              <div><b>96%</b><small data-i="ui.health">Health</small></div>
-              <div><b>34°C</b><small data-i="ui.temp">Temp</small></div>
-              <div><b>128</b><small data-i="ui.cycles">Cycles</small></div>
+              <div class="pop-metric"><b>96%</b><small data-i="ui.health">Health</small></div>
+              <div class="pop-metric"><b>34°C</b><small data-i="ui.temp">Temp</small></div>
+              <div class="pop-metric"><b>128</b><small data-i="ui.cycles">Cycles</small></div>
             </div>
             <div class="pop-card">
               <div class="pop-card-h">
@@ -141,10 +153,15 @@
               <div class="pop-card-pct">80%</div>
             </div>
             <button type="button" class="pop-once once-btn" data-i="ui.once">Charge to 100% Once</button>
+            <div class="pop-opacity">
+              <span class="op-icon" aria-hidden="true"></span>
+              <input type="range" min="45" max="100" step="1" value="78" class="opacity-range" />
+              <span class="opacity-label">78%</span>
+            </div>
             <div class="pop-insight" data-i="ui.healthy">Battery looks healthy.</div>
           </div>
         </div>
-        <p class="hint" data-i="preview.hint">Drag the charge limit. Toggle Charge to 100% Once.</p>
+        <p class="hint" data-i="preview.hint">Drag the charge limit, or the glass opacity.</p>
       </div>
     </section>
 
@@ -179,9 +196,9 @@
         <p data-i="health.s">Health, temperature and cycle count sit together under the percentage. No extra windows.</p>
       </div>
       <div class="visual glass metrics-row">
-        <div><b>96%</b><small data-i="ui.health">Health</small></div>
-        <div><b>34°C</b><small data-i="ui.temp">Temp</small></div>
-        <div><b>128</b><small data-i="ui.cycles">Cycles</small></div>
+        <div class="pop-metric"><b>96%</b><small data-i="ui.health">Health</small></div>
+        <div class="pop-metric"><b>34°C</b><small data-i="ui.temp">Temp</small></div>
+        <div class="pop-metric"><b>128</b><small data-i="ui.cycles">Cycles</small></div>
       </div>
     </section>
 
@@ -227,23 +244,33 @@
     <section id="modes" class="band">
       <header class="section-h">
         <p class="kicker" data-i="modes.k">Appearance</p>
-        <h2 data-i="modes.t">Light & dark, like the rest of macOS</h2>
+        <h2 data-i="modes.t">Light, dark, and liquid glass.</h2>
+        <p data-i="modes.s">Set the panel opacity yourself. Lower is more glass. Higher is more solid.</p>
       </header>
-      <div class="modes">
-        <figure class="glass">
-          <figcaption data-i="modes.light">Light</figcaption>
-          <div class="mini-pop light">
-            <b>78%</b>
-            <span>Charging</span>
-          </div>
-        </figure>
-        <figure class="glass dark-card">
-          <figcaption data-i="modes.dark">Dark</figcaption>
-          <div class="mini-pop dark">
-            <b>78%</b>
-            <span>Charging</span>
-          </div>
-        </figure>
+      <div class="glass-demo wallpaper">
+        <div class="glass-demo-pops">
+          <figure>
+            <div class="popover demo" style="--pop-o:.55">
+              <div class="pop-pct">78%</div>
+              <div class="pop-status" data-i="ui.charging">Charging</div>
+            </div>
+            <figcaption>55%</figcaption>
+          </figure>
+          <figure>
+            <div class="popover demo" style="--pop-o:.78">
+              <div class="pop-pct">78%</div>
+              <div class="pop-status" data-i="ui.charging">Charging</div>
+            </div>
+            <figcaption>78%</figcaption>
+          </figure>
+          <figure>
+            <div class="popover demo" style="--pop-o:1">
+              <div class="pop-pct">78%</div>
+              <div class="pop-status" data-i="ui.charging">Charging</div>
+            </div>
+            <figcaption>100%</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -259,7 +286,7 @@
           <li data-i="price.1">Smart Charge Limit</li>
           <li data-i="price.2">5 / 10 / 20% alerts</li>
           <li data-i="price.3">Health, temp, cycles</li>
-          <li data-i="price.4">Drain & sleep insights</li>
+          <li data-i="price.4">Drain, sleep insights & liquid glass</li>
         </ul>
         <a class="btn" href="assets/BattyBar-1.0.0-macos.dmg" data-i="hero.download">Download for Mac</a>
       </div>
@@ -282,6 +309,10 @@
         <details class="glass">
           <summary data-i="faq.q3">Does it stay in the Dock?</summary>
           <p data-i="faq.a3">No. It’s a menu bar app. Open it from the percentage. Quit from the ••• menu.</p>
+        </details>
+        <details class="glass">
+          <summary data-i="faq.q5">Can I change the panel transparency?</summary>
+          <p data-i="faq.a5">Yes. Drag the opacity slider in the menu bar popover, or set it in Settings.</p>
         </details>
         <details class="glass">
           <summary data-i="faq.q4">Does battery data leave this Mac?</summary>

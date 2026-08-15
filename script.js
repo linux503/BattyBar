@@ -20,7 +20,7 @@ const I18N = {
     "preview.k": "Menu bar",
     "preview.t": "Always there. Never in the way.",
     "preview.s": "Click the percentage in the menu bar. That’s the whole app.",
-    "preview.hint": "Drag the charge limit. Toggle Charge to 100% Once.",
+    "preview.hint": "Drag the charge limit, or the glass opacity.",
     "limit.t": "Smart Charge Limit",
     "limit.s": "Hold at 80% when the MacBook stays plugged in. Charge to 100% once when you need the extra range.",
     "limit.v": "Charge Limit on · 50–100%",
@@ -37,7 +37,8 @@ const I18N = {
     "energy.s": "Remaining time, live charge rate, and a quiet trend of how the battery actually behaves.",
     "energy.v": "32 min until 80%",
     "modes.k": "Appearance",
-    "modes.t": "Light & dark, like the rest of macOS",
+    "modes.t": "Light, dark, and liquid glass.",
+    "modes.s": "Set the panel opacity yourself. Lower is more glass. Higher is more solid.",
     "modes.light": "Light",
     "modes.dark": "Dark",
     "price.k": "Pricing",
@@ -46,7 +47,7 @@ const I18N = {
     "price.1": "Smart Charge Limit",
     "price.2": "5 / 10 / 20% alerts",
     "price.3": "Health, temp, cycles",
-    "price.4": "Drain & sleep insights",
+    "price.4": "Drain, sleep insights & liquid glass",
     "faq.t": "A few things, quickly.",
     "faq.q1": "Does it work on Apple Silicon?",
     "faq.a1": "Yes. Universal for Apple Silicon and Intel. macOS 14 or later.",
@@ -56,6 +57,8 @@ const I18N = {
     "faq.a3": "No. It’s a menu bar app. Open it from the percentage. Quit from the ••• menu.",
     "faq.q4": "Does battery data leave this Mac?",
     "faq.a4": "No. History, sleep drain and health stay on your computer.",
+    "faq.q5": "Can I change the panel transparency?",
+    "faq.a5": "Yes. Drag the opacity slider in the menu bar popover, or set it in Settings.",
     "cta.t": "Your battery. Under control.",
     "cta.s": "A lightweight native macOS utility. Nothing extra in the way."
   },
@@ -80,7 +83,7 @@ const I18N = {
     "preview.k": "菜单栏",
     "preview.t": "一直在，从不挡路。",
     "preview.s": "点一下菜单栏电量，就是整个应用。",
-    "preview.hint": "拖动充电上限，或打开「本次充到 100%」。",
+    "preview.hint": "拖动充电上限，或调节玻璃透明度。",
     "limit.t": "智能充电限制",
     "limit.s": "长期插电时停在 80%。需要续航时，再一次性充到 100%。",
     "limit.v": "充电限制已开 · 50–100%",
@@ -97,7 +100,8 @@ const I18N = {
     "energy.s": "剩余时间、实时充电功率，以及电池实际表现的安静趋势。",
     "energy.v": "距 80% 还有 32 分钟",
     "modes.k": "外观",
-    "modes.t": "浅色与深色，和 macOS 一样",
+    "modes.t": "浅色、深色，还有液态玻璃。",
+    "modes.s": "面板透明度自己调。越低越通透，越高越实。",
     "modes.light": "浅色",
     "modes.dark": "深色",
     "price.k": "价格",
@@ -106,7 +110,7 @@ const I18N = {
     "price.1": "智能充电限制",
     "price.2": "5 / 10 / 20% 提醒",
     "price.3": "健康、温度、循环",
-    "price.4": "耗电与睡眠洞察",
+    "price.4": "耗电、睡眠洞察与液态玻璃",
     "faq.t": "几件小事。",
     "faq.q1": "支持 Apple Silicon 吗？",
     "faq.a1": "支持。Apple Silicon 与 Intel 通用。需要 macOS 14 或更新。",
@@ -116,6 +120,8 @@ const I18N = {
     "faq.a3": "不会。这是菜单栏应用。从电量百分比打开，从 ••• 退出。",
     "faq.q4": "电池数据会离开这台 Mac 吗？",
     "faq.a4": "不会。历史、睡眠掉电和健康数据都留在本机。",
+    "faq.q5": "可以改面板透明度吗？",
+    "faq.a5": "可以。在菜单栏下拉里拖透明度，或到设置里调。",
     "cta.t": "你的电池，尽在掌握。",
     "cta.s": "轻量原生 macOS 工具。没有多余的东西。"
   }
@@ -132,6 +138,7 @@ let lang = localStorage.getItem("bb-lang") || "en";
 let theme = localStorage.getItem("bb-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 let once = false;
 let limit = 80;
+let opacity = 78;
 
 function applyI18n() {
   document.querySelectorAll("[data-i]").forEach((el) => {
@@ -149,6 +156,8 @@ function applyI18n() {
 function applyTheme() {
   html.setAttribute("data-theme", theme);
   themeBtn.textContent = theme === "dark" ? "☀" : "☾";
+  const meta = document.querySelector("meta[name='theme-color']");
+  if (meta) meta.setAttribute("content", theme === "dark" ? "#000000" : "#f5f5f7");
 }
 
 function minutesUntil() {
@@ -173,12 +182,17 @@ function applyLimit() {
     const eta = pop.querySelector(".pop-eta");
     const range = pop.querySelector(".limit-range");
     const onceBtn = pop.querySelector(".once-btn");
+    const opRange = pop.querySelector(".opacity-range");
+    const opLabel = pop.querySelector(".opacity-label");
     if (range) range.value = String(limit);
     if (knob) knob.style.left = `${limit}%`;
     if (label) label.textContent = `${limit}%`;
     if (cardPct) cardPct.textContent = `${limit}%`;
     if (eta) eta.textContent = etaText();
     if (onceBtn) onceBtn.classList.toggle("on", once);
+    if (opRange) opRange.value = String(opacity);
+    if (opLabel) opLabel.textContent = `${opacity}%`;
+    pop.style.setProperty("--pop-o", String(opacity / 100));
   });
 }
 
@@ -207,6 +221,7 @@ themeBtn.addEventListener("click", () => {
 popovers.forEach((pop) => {
   const range = pop.querySelector(".limit-range");
   const onceBtn = pop.querySelector(".once-btn");
+  const opRange = pop.querySelector(".opacity-range");
   if (range) {
     range.addEventListener("input", () => {
       limit = Number(range.value);
@@ -216,6 +231,12 @@ popovers.forEach((pop) => {
   if (onceBtn) {
     onceBtn.addEventListener("click", () => {
       once = !once;
+      applyLimit();
+    });
+  }
+  if (opRange) {
+    opRange.addEventListener("input", () => {
+      opacity = Number(opRange.value);
       applyLimit();
     });
   }
